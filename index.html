@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>iSave · Ahorro personal</title>
+<html lang="es"><head><meta charset="utf-8"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#174a9b"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>iSave · Ahorro personal</title>
 <style>
 :root{--blue:#174a9b;--blue2:#2563c7;--sky:#e4efff;--ink:#1b2e4d;--muted:#7b8798;--paper:#f4f6fb;--card:#fffefa;--line:#e1e7f1;--lime:#a9d2ff;--shadow:0 12px 30px #183d7412}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.app{max-width:520px;margin:auto;min-height:100dvh;padding-bottom:105px;background:var(--paper)}
@@ -57,4 +57,15 @@ function chooseAvatar(a){state.avatar=a;document.getElementById('profileAvatar')
 function exportData(){let b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='isave-respaldo.json';a.click();URL.revokeObjectURL(u)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.goals)||!Array.isArray(x.transactions))throw 0;state={...blank(),...x};persist();alert('Copia restaurada.')}catch(_){alert('El archivo no es una copia válida de iSave.')}};r.readAsText(f)}
 document.getElementById('goalTarget').addEventListener('input',e=>document.getElementById('targetPreview').textContent=money(Number(e.target.value)||0));renderAll();
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.warn("No se pudo registrar el service worker:", error);
+    });
+  });
+}
+</script>
+
+</body></html>
